@@ -141,7 +141,11 @@ async function playFirecrackerSound() {
   }, 30 + Math.random() * 50);
 }
 
-export default function LaunchPopup() {
+export default function LaunchPopup({
+  onClose,
+}: {
+  onClose?: () => void;
+}) {
   const [show, setShow] = useState(false);
   const [settings, setSettings] = useState<AppSettings>({});
   const [closing, setClosing] = useState(false);
@@ -332,7 +336,9 @@ localStorage.setItem(
 );
       cancelAnimationFrame(animFrameRef.current);
       setShow(false);
-      setClosing(false);
+setClosing(false);
+
+onClose?.();
     }, 400);
   };
 
