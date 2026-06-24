@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { API_BASE } from '../api';
 
 export default function Register() {
   const [fullname, setFullname] = useState("");
@@ -8,7 +7,7 @@ export default function Register() {
 
   const submit = async () => {
     try {
-      const response = await fetch("${API_BASE}/register.php", {
+      const response = await fetch("https://vcc.sammiehosty.com/api/register.php", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
