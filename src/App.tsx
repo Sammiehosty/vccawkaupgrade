@@ -158,17 +158,7 @@ function AppContent() {
         {currentView === 'contact' && (
           <ContactPage />
         )}
-        {currentView === 'login' && (
-  <Login />
-)}
-
-{currentView === 'register' && (
-  <Register />
-)}
-
-{currentView === 'favorites' && (
-  <Favorites />
-)}
+       
       </main>
 
       <AudioPlayer />
