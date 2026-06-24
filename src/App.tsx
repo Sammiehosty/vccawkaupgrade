@@ -28,7 +28,6 @@ function AppContent() {
   const { currentSermon } = usePlayer();
 const { user } = useAuth();
 const [settings, setSettings] = useState<any>(null);
-const { user } = useAuth();
 
   useEffect(() => {
     getSettings().then(settings => {
