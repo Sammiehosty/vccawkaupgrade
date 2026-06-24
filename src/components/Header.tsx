@@ -94,7 +94,51 @@ export default function Header({ searchQuery, onSearchChange, onNavigate, curren
             ))}
           </nav>
 
-        
+        {/* User Account Section */}
+<div className="hidden md:flex items-center gap-3">
+  {!user ? (
+    <>
+      <button
+        onClick={() => onNavigate('login')}
+        className="text-sm text-slate-300 hover:text-white"
+      >
+        Login
+      </button>
+
+      <button
+        onClick={() => onNavigate('register')}
+        className="px-4 py-2 rounded-lg bg-amber-500 text-black text-sm font-semibold hover:bg-amber-400"
+      >
+        Create Account
+      </button>
+    </>
+  ) : (
+    <>
+      <span className="text-sm font-medium text-amber-400">
+        {user.fullname}
+      </span>
+
+      <button
+        onClick={() => onNavigate('favorites')}
+        className="flex items-center gap-1 text-sm text-slate-300 hover:text-white"
+      >
+        <Heart className="w-4 h-4" />
+        Favorites
+      </button>
+
+      <button
+        onClick={async () => {
+          await logout();
+          window.location.reload();
+        }}
+        className="flex items-center gap-1 text-sm text-red-400 hover:text-red-300"
+      >
+        <LogOut className="w-4 h-4" />
+        Logout
+      </button>
+    </>
+  )}
+</div>
 
  
 
