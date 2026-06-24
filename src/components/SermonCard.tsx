@@ -74,10 +74,13 @@ const toggleFavorite = async (
 
   const data = await response.json();
 
-  if (data.success) {
-    setIsFavorite(!isFavorite);
-  }
-};
+console.log(data);
+
+if (data.success) {
+  setIsFavorite(!isFavorite);
+} else {
+  alert(data.message);
+}
 
   const handleClick = () => {
     if (isCurrentSermon) {
