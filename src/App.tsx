@@ -119,17 +119,7 @@ if (settings?.maintenance_mode === '1') {
   return <MaintenancePage />;
 }
 
-if (settings?.launch_popup_enabled === '1') {
-  const dismissed = localStorage.getItem('sermon_launch_dismissed');
 
-  if (dismissed !== '1') {
-    return (
-      <>
-        <LaunchPopup />
-      </>
-    );
-  }
-}
 
 if (!user) {
   return (
@@ -268,8 +258,8 @@ return ( <div className="min-h-screen bg-slate-950 flex items-center justify-cen
 
       <AudioPlayer />
       <InstallPrompt />
-      <EventPopup />
       <LaunchPopup />
+      <EventPopup />
       <MaintenancePage />
 
       {/* Footer */}
