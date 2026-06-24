@@ -155,8 +155,13 @@ export default function LaunchPopup() {
     getSettings().then(s => {
       setSettings(s);
       if (s.launch_popup_enabled !== '1') return;
-      const dismissed = localStorage.getItem('sermon_launch_dismissed');
-      if (dismissed === '1') return;
+      const popupVersion = settings.launch_popup_version || '1';
+
+const dismissedVersion = localStorage.getItem(
+  'sermon_launch_version'
+);
+
+if (dismissedVersion === popupVersion) return;
       setShow(true);
     });
   }, []);
@@ -318,7 +323,13 @@ export default function LaunchPopup() {
   const handleClose = () => {
     setClosing(true);
     setTimeout(() => {
-      localStorage.setItem('sermon_launch_dismissed', '1');
+      const popupVersion =
+  settings.launch_popup_version || '1';
+
+localStorage.setItem(
+  'sermon_launch_version',
+  popupVersion
+);
       cancelAnimationFrame(animFrameRef.current);
       setShow(false);
       setClosing(false);
