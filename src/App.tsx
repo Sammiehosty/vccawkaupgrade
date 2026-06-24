@@ -28,6 +28,7 @@ function AppContent() {
   const { currentSermon } = usePlayer();
 const { user } = useAuth();
 const [settings, setSettings] = useState<any>(null);
+const [launchDismissed, setLaunchDismissed] = useState(false);
 
   useEffect(() => {
     getSettings().then(settings => {
@@ -119,6 +120,16 @@ if (settings?.maintenance_mode === '1') {
   return <MaintenancePage />;
 }
 
+if (
+  settings?.launch_popup_enabled === '1' &&
+  !launchDismissed
+) {
+  return (
+    <LaunchPopupWrapper
+      onClose={() => setLaunchDismissed(true)}
+    />
+  );
+}
 
 
 if (!user) {
@@ -259,7 +270,6 @@ return ( <div className="min-h-screen bg-slate-950 flex items-center justify-cen
       <AudioPlayer />
       <InstallPrompt />
       <EventPopup />
-      <LaunchPopup />
       <MaintenancePage />
 
       {/* Footer */}
