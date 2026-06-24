@@ -1,4 +1,4 @@
-import { Search, Menu, X, Sparkles, Clock, TrendingUp, Calendar, Music, Phone, Rss, CalendarDays, Heart, BookOpen } from 'lucide-react';
+import { Search, Menu, X, Sparkles, Clock, TrendingUp, Calendar, Music, Phone, Rss, CalendarDays, Heart, BookOpen, User, LogOut } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getSettings } from '../api';
@@ -31,15 +31,24 @@ export default function Header({ searchQuery, onSearchChange, onNavigate, curren
   }, []);
 
   const navItems = [
-    { id: 'home', label: 'Home', icon: Music },
-    { id: 'sermons', label: 'All Sermons', icon: Music },
-    { id: 'browse', label: 'Browse by Month', icon: Calendar },
-    { id: 'events', label: 'Events', icon: CalendarDays },
-    { id: 'testimonies', label: 'Testimonies', icon: Heart, hidden: !testimoniesEnabled },
-    { id: 'articles', label: articlesText, icon: BookOpen, hidden: !articlesEnabled },
-    { id: 'facebook', label: 'Facebook Feeds', icon: Rss },
-    { id: 'contact', label: 'Contact', icon: Phone },
-  ].filter(item => !item.hidden);
+  { id: 'home', label: 'Home', icon: Music },
+  { id: 'sermons', label: 'All Sermons', icon: Music },
+  { id: 'browse', label: 'Browse by Month', icon: Calendar },
+  { id: 'events', label: 'Events', icon: CalendarDays },
+  { id: 'testimonies', label: 'Testimonies', icon: Heart, hidden: !testimoniesEnabled },
+  { id: 'articles', label: articlesText, icon: BookOpen, hidden: !articlesEnabled },
+  { id: 'facebook', label: 'Facebook Feeds', icon: Rss },
+  { id: 'contact', label: 'Contact', icon: Phone },
+
+  ...(user
+    ? [
+        { id: 'favorites', label: 'Favorites', icon: Heart },
+      ]
+    : [
+        { id: 'login', label: 'Login', icon: User },
+        { id: 'register', label: 'Register', icon: User },
+      ]),
+].filter(item => !item.hidden);
 
   const menuItems = [
     { id: 'newest', label: 'Newest Sermons', icon: Sparkles, sort: 'newest' },
