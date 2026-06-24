@@ -66,7 +66,7 @@ const toggleFavorite = async (
     : 'add';
 
   const response = await fetch(
-    `${API_BASE}//favorites.php?action=${action}`,
+    `${API_BASE}/favorites.php?action=${action}`,
     {
       method: 'POST',
       body: formData,
