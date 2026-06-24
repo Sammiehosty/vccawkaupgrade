@@ -1,6 +1,6 @@
 import type { Sermon, Pagination, MonthFilter, AppStats } from './types';
 
-const API_BASE = 'https://vcc.sammiehosty.com/api';
+export const API_BASE = 'https://vcc.sammiehosty.com/api';
 
 // Demo data for when backend is not connected
 const DEMO_SERMONS: Sermon[] = [
