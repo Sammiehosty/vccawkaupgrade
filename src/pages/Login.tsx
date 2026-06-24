@@ -36,11 +36,7 @@ try {
 
     setUser(data.user);
 
-    setMessage("Login successful");
-
-    setTimeout(() => {
-      window.location.reload();
-    }, 1000);
+setMessage("Login successful");
   } else {
     setMessage(data.message || "Login failed");
   }
