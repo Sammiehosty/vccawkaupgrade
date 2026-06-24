@@ -18,6 +18,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Favorites from './pages/Favorites';
 import { useAuth } from './context/AuthContext';
+import LaunchPopupWrapper from './components/LaunchPopupWrapper';
 
 function AppContent() {
   const [currentView, setCurrentView] = useState('home');
@@ -120,12 +121,13 @@ if (settings?.maintenance_mode === '1') {
   return <MaintenancePage />;
 }
 
+
 if (
   settings?.launch_popup_enabled === '1' &&
   !launchDismissed
 ) {
   return (
-    <LaunchPopupWrapper
+    <LaunchPopup
       onClose={() => setLaunchDismissed(true)}
     />
   );
@@ -168,60 +170,7 @@ if (!user) {
   );
 }
 
-  if (!user) {
-return ( <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4"> <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-950" />
 
-
-  <div className="relative z-10 w-full max-w-md">
-    <div className="text-center mb-8">
-      <img
-        src={albumArt}
-        alt="Logo"
-        className="w-24 h-24 mx-auto rounded-3xl object-cover shadow-2xl"
-      />
-
-      <h1 className="mt-6 text-4xl font-bold text-white">
-        {pastorName} Sermons
-      </h1>
-
-      <p className="mt-3 text-slate-400">
-        Listen, Learn and Grow Spiritually
-      </p>
-    </div>
-
-    {currentView === 'register' ? (
-      <>
-        <Register />
-
-        <div className="text-center mt-4">
-          <button
-            onClick={() => setCurrentView('login')}
-            className="text-amber-400 hover:text-amber-300"
-          >
-            Already have an account? Login
-          </button>
-        </div>
-      </>
-    ) : (
-      <>
-        <Login />
-
-        <div className="text-center mt-4">
-          <button
-            onClick={() => setCurrentView('register')}
-            className="text-amber-400 hover:text-amber-300"
-          >
-            Don't have an account? Create one
-          </button>
-        </div>
-      </>
-    )}
-  </div>
-</div>
-
-
-);
-}
 
 
   return (
@@ -270,7 +219,6 @@ return ( <div className="min-h-screen bg-slate-950 flex items-center justify-cen
       <AudioPlayer />
       <InstallPrompt />
       <EventPopup />
-      <LaunchPopup />
       <MaintenancePage />
 
       {/* Footer */}
