@@ -3,7 +3,6 @@ import type { Sermon } from '../types';
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { usePlayer } from '../PlayerContext';
-import { API_BASE } from '../api';
 
 interface SermonCardProps {
   sermon: Sermon;
@@ -27,7 +26,7 @@ useEffect(() => {
 const checkFavorite = async () => {
   try {
     const response = await fetch(
-      '${API_BASE}/favorites.php?action=list'
+      'https://vcc.sammiehosty.com/api/favorites.php?action=list'
     );
 
     const data = await response.json();
@@ -66,7 +65,7 @@ const toggleFavorite = async (
     : 'add';
 
   const response = await fetch(
-    `${API_BASE}/favorites.php?action=${action}`,
+    `https://vcc.sammiehosty.com/api/favorites.php?action=${action}`,
     {
       method: 'POST',
       body: formData,

@@ -13,9 +13,9 @@ const submit = async () => {
 setLoading(true);
 setMessage("");
 
-```
+
 try {
-  const response = await fetch(`${API_BASE}/register.php`, {
+  const response = await fetch(`https://vcc.sammiehosty.com/api/register.php`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -48,13 +48,13 @@ try {
 }
 
 setLoading(false);
-```
+
 
 };
 
 return ( <div className="w-full max-w-md mx-auto"> <div className="bg-slate-900/80 border border-white/10 rounded-3xl p-8 backdrop-blur-xl shadow-2xl">
 
-```
+
     <div className="text-center mb-8">
       <img
         src="https://vcc.sammiehosty.com/logo.jpg"
@@ -117,7 +117,7 @@ return ( <div className="w-full max-w-md mx-auto"> <div className="bg-slate-900/
     </button>
   </div>
 </div>
-```
+
 
 );
 }

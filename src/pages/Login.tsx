@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import { API_BASE } from "../api";
 
 export default function Login() {
 const { setUser } = useAuth();
@@ -14,9 +13,9 @@ const submit = async () => {
 setLoading(true);
 setMessage("");
 
-```
+
 try {
-  const response = await fetch(`${API_BASE}/login.php`, {
+  const response = await fetch(`https://vcc.sammiehosty.com/api/login.php`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -51,13 +50,13 @@ try {
 }
 
 setLoading(false);
-```
+
 
 };
 
 return ( <div className="w-full max-w-md mx-auto"> <div className="bg-slate-900/80 border border-white/10 rounded-3xl p-8 backdrop-blur-xl shadow-2xl">
 
-```
+
     <div className="text-center mb-8">
       <img
         src="https://vcc.sammiehosty.com/logo.jpg"
@@ -105,7 +104,7 @@ return ( <div className="w-full max-w-md mx-auto"> <div className="bg-slate-900/
     </button>
   </div>
 </div>
-```
+
 
 );
 }

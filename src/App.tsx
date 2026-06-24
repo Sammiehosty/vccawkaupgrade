@@ -117,7 +117,7 @@ const { user } = useAuth();
   if (!user) {
 return ( <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4"> <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-950" />
 
-```
+
   <div className="relative z-10 w-full max-w-md">
     <div className="text-center mb-8">
       <img
@@ -164,7 +164,7 @@ return ( <div className="min-h-screen bg-slate-950 flex items-center justify-cen
     )}
   </div>
 </div>
-```
+
 
 );
 }
