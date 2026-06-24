@@ -18,7 +18,6 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Favorites from './pages/Favorites';
 import { useAuth } from './context/AuthContext';
-import LaunchPopupWrapper from './components/LaunchPopupWrapper';
 
 function AppContent() {
   const [currentView, setCurrentView] = useState('home');
@@ -31,19 +30,46 @@ const { user } = useAuth();
 const [settings, setSettings] = useState<any>(null);
 const [launchDismissed, setLaunchDismissed] = useState(false);
 
-  useEffect(() => {
-    getSettings().then(settings => {
-  setSettings(settings);
-      if (settings.pastor_name) setPastorName(settings.pastor_name);
-      if (settings.album_art_url) setAlbumArt(settings.album_art_url);
-      
-      if (settings.preloader_enabled === '1') {
-        const time = parseInt(settings.preloader_time || '3', 10) * 1000;
-        setTimeout(() => setIsLoading(false), time);
-      } else {
-        setIsLoading(false);
-      }
-    });
+ useEffect(() => {
+  getSettings().then(settings => {
+    setSettings(settings);
+
+    if (settings.pastor_name) setPastorName(settings.pastor_name);
+    if (settings.album_art_url) setAlbumArt(settings.album_art_url);
+
+    if (settings.preloader_enabled === '1') {
+      const time =
+        parseInt(settings.preloader_time || '3', 10) *
+        1000;
+
+      setTimeout(() => setIsLoading(false), time);
+    } else {
+      setIsLoading(false);
+    }
+  });
+
+  registerVisit();
+}, []);
+
+useEffect(() => {
+  const handleLogin = () => {
+    setCurrentView('home');
+  };
+
+  window.addEventListener(
+    'login-success',
+    handleLogin
+  );
+
+  return () => {
+    window.removeEventListener(
+      'login-success',
+      handleLogin
+    );
+  };
+}, []);
+
+    
     
     // Register visitor with fingerprinting
     const registerVisit = async () => {
@@ -219,7 +245,6 @@ if (!user) {
       <AudioPlayer />
       <InstallPrompt />
       <EventPopup />
-      <MaintenancePage />
 
       {/* Footer */}
       {!currentSermon && (
