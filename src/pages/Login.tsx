@@ -41,10 +41,6 @@ window.dispatchEvent(
 );
 
 setMessage("Login successful");
-
-setTimeout(() => {
-  window.location.reload();
-}, 500);
   } else {
     setMessage(data.message || "Login failed");
   }
