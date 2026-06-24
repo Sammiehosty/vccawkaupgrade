@@ -26,7 +26,7 @@ useEffect(() => {
 const checkFavorite = async () => {
   try {
     const response = await fetch(
-      'https://vcc.sammiehosty.com/api/favorites.php?action=list'
+      `https://vcc.sammiehosty.com/api/favorites.php?action=list&user_id=${user?.id}`
     );
 
     const data = await response.json();
@@ -53,24 +53,45 @@ const toggleFavorite = async (
     return;
   }
 
-  const formData = new FormData();
+  try {
+    const formData = new FormData();
 
-  formData.append(
-    'sermon_id',
-    sermon.id.toString()
-  );
+    formData.append(
+      'user_id',
+      user.id.toString()
+    );
 
-  const action = isFavorite
-    ? 'remove'
-    : 'add';
+    formData.append(
+      'sermon_id',
+      sermon.id.toString()
+    );
 
-  const response = await fetch(
-    `https://vcc.sammiehosty.com/api/favorites.php?action=${action}`,
-    {
-      method: 'POST',
-      body: formData,
+    const action = isFavorite
+      ? 'remove'
+      : 'add';
+
+    const response = await fetch(
+      `https://vcc.sammiehosty.com/api/favorites.php?action=${action}`,
+      {
+        method: 'POST',
+        body: formData,
+      }
+    );
+
+    const data = await response.json();
+
+    console.log(data);
+
+    if (data.success) {
+      setIsFavorite(!isFavorite);
+    } else {
+      alert(data.message || 'Failed');
     }
-  );
+  } catch (error) {
+    console.error(error);
+    alert('Unable to save favorite');
+  }
+};
 
   const data = await response.json();
 
