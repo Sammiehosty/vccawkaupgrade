@@ -27,9 +27,12 @@ function AppContent() {
   const [albumArt, setAlbumArt] = useState('https://pst.sammiehosty.com/logo.jpg');
   const { currentSermon } = usePlayer();
 const { user } = useAuth();
+const [settings, setSettings] = useState<any>(null);
+const { user } = useAuth();
 
   useEffect(() => {
     getSettings().then(settings => {
+  setSettings(settings);
       if (settings.pastor_name) setPastorName(settings.pastor_name);
       if (settings.album_art_url) setAlbumArt(settings.album_art_url);
       
@@ -113,6 +116,57 @@ const { user } = useAuth();
       </div>
     );
   }
+if (settings?.maintenance_mode === '1') {
+  return <MaintenancePage />;
+}
+
+if (settings?.launch_popup_enabled === '1') {
+  const dismissed = localStorage.getItem('sermon_launch_dismissed');
+
+  if (dismissed !== '1') {
+    return (
+      <>
+        <LaunchPopup />
+      </>
+    );
+  }
+}
+
+if (!user) {
+  return (
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
+      <div className="w-full max-w-md">
+        {currentView === 'register' ? (
+          <>
+            <Register />
+
+            <div className="text-center mt-4">
+              <button
+                onClick={() => setCurrentView('login')}
+                className="text-amber-400"
+              >
+                Already have an account? Login
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <Login />
+
+            <div className="text-center mt-4">
+              <button
+                onClick={() => setCurrentView('register')}
+                className="text-amber-400"
+              >
+                Create Account
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
 
   if (!user) {
 return ( <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4"> <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-950" />
