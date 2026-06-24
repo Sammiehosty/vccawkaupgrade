@@ -48,3 +48,9 @@ export interface PlayerState {
   volume: number;
   isLoading: boolean;
 }
+
+export interface User {
+  id:number;
+  fullname:string;
+  email:string;
+}

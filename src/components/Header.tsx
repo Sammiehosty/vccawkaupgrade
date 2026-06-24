@@ -1,5 +1,6 @@
 import { Search, Menu, X, Sparkles, Clock, TrendingUp, Calendar, Music, Phone, Rss, CalendarDays, Heart, BookOpen } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { useAuth } from '../context/AuthContext';
 import { getSettings } from '../api';
 
 interface HeaderProps {
@@ -17,6 +18,7 @@ export default function Header({ searchQuery, onSearchChange, onNavigate, curren
   const [testimoniesEnabled, setTestimoniesEnabled] = useState(true);
   const [articlesEnabled, setArticlesEnabled] = useState(true);
   const [articlesText, setArticlesText] = useState('Articles');
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     getSettings().then(settings => {
@@ -92,6 +94,53 @@ export default function Header({ searchQuery, onSearchChange, onNavigate, curren
             ))}
           </nav>
 
+          {/* New Navigation Section Added Below */}
+            <div className="hidden md:flex items-center gap-2">
+  {!user ? (
+    <>
+      <button
+        onClick={() => onNavigate('login')}
+        className="px-3 py-2 text-sm text-slate-300 hover:text-white"
+      >
+        Login
+      </button>
+
+      <button
+        onClick={() => onNavigate('register')}
+        className="px-4 py-2 rounded-lg bg-amber-500 text-black text-sm font-semibold"
+      >
+        Register
+      </button>
+    </>
+  ) : (
+    <>
+      <span className="text-sm text-amber-400">
+        {user.fullname}
+      </span>
+
+      <button
+        onClick={() => onNavigate('favorites')}
+        className="px-3 py-2 text-sm text-slate-300 hover:text-white"
+      >
+        Favorites
+      </button>
+
+      <button
+        onClick={async () => {
+          await logout();
+          window.location.reload();
+        }}
+        className="px-3 py-2 text-sm text-red-400"
+      >
+        Logout
+      </button>
+    </>
+  )}
+</div>
+
+ 
+
+
           {/* Search & Mobile Menu */}
           <div className="flex items-center gap-2">
             {/* Search Bar */}
@@ -152,6 +201,33 @@ export default function Header({ searchQuery, onSearchChange, onNavigate, curren
                 );
               })}
             </div>
+
+
+              {user && (
+  <div className="border-t border-white/5 pt-2">
+    <button
+      onClick={() => {
+        onNavigate('favorites');
+        setMobileMenuOpen(false);
+      }}
+      className="w-full flex items-center gap-3 px-4 py-3 text-sm text-slate-300 hover:text-white"
+    >
+      <Heart className="w-4 h-4" />
+      My Favorites
+    </button>
+
+    <button
+      onClick={async () => {
+        await logout();
+        window.location.reload();
+      }}
+      className="w-full flex items-center gap-3 px-4 py-3 text-sm text-red-400"
+    >
+      Logout
+    </button>
+  </div>
+)}
+
 
             {/* Quick filters */}
             <div className="border-t border-white/5 pt-2">

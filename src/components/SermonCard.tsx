@@ -1,6 +1,9 @@
-import { Play, Pause, Clock, Calendar, BarChart2 } from 'lucide-react';
+import { Play, Pause, Clock, Calendar, BarChart2, Heart } from 'lucide-react';
 import type { Sermon } from '../types';
+import { useEffect, useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 import { usePlayer } from '../PlayerContext';
+import { API_BASE } from '../api';
 
 interface SermonCardProps {
   sermon: Sermon;
@@ -11,6 +14,71 @@ interface SermonCardProps {
 export default function SermonCard({ sermon, sermonList, variant = 'default' }: SermonCardProps) {
   const { play, currentSermon, isPlaying, togglePlay } = usePlayer();
   const isCurrentSermon = currentSermon?.id === sermon.id;
+  const { user } = useAuth();
+
+const [isFavorite, setIsFavorite] = useState(false);
+
+useEffect(() => {
+  if (!user) return;
+
+  checkFavorite();
+}, [user]);
+
+const checkFavorite = async () => {
+  try {
+    const response = await fetch(
+      '${API_BASE}/favorites.php?action=list'
+    );
+
+    const data = await response.json();
+
+    if (data.success && data.sermons) {
+      setIsFavorite(
+        data.sermons.some(
+          (s: any) => Number(s.id) === Number(sermon.id)
+        )
+      );
+    }
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+const toggleFavorite = async (
+  e: React.MouseEvent
+) => {
+  e.stopPropagation();
+
+  if (!user) {
+    alert('Please login first');
+    return;
+  }
+
+  const formData = new FormData();
+
+  formData.append(
+    'sermon_id',
+    sermon.id.toString()
+  );
+
+  const action = isFavorite
+    ? 'remove'
+    : 'add';
+
+  const response = await fetch(
+    `${API_BASE}/favorites.php?action=${action}`,
+    {
+      method: 'POST',
+      body: formData,
+    }
+  );
+
+  const data = await response.json();
+
+  if (data.success) {
+    setIsFavorite(!isFavorite);
+  }
+};
 
   const handleClick = () => {
     if (isCurrentSermon) {
@@ -149,6 +217,22 @@ export default function SermonCard({ sermon, sermonList, variant = 'default' }: 
           </div>
         </div>
       )}
+
+
+      <div className="absolute top-2 left-2 z-20">
+  <button
+    onClick={toggleFavorite}
+    className="p-2 rounded-full bg-black/30 hover:bg-black/50"
+  >
+    <Heart
+      className={`w-4 h-4 ${
+        isFavorite
+          ? 'text-red-500 fill-red-500'
+          : 'text-white'
+      }`}
+    />
+  </button>
+</div>
 
       <div className="flex items-start gap-3">
         <div className={`w-11 h-11 rounded-lg bg-gradient-to-br ${iconColor} flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}>

@@ -14,6 +14,9 @@ import LaunchPopup from './components/LaunchPopup';
 import EventPopup from './components/EventPopup';
 import MaintenancePage from './components/MaintenancePage';
 import { getSettings } from './api';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Favorites from './pages/Favorites';
 
 function AppContent() {
   const [currentView, setCurrentView] = useState('home');
@@ -63,7 +66,7 @@ function AppContent() {
       }
       
       try {
-        await fetch('https://pst.sammiehosty.com/api/visitor.php', {
+        await fetch('https://vcc.sammiehosty.com/api/visitor.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ device_id: deviceId })
@@ -143,6 +146,17 @@ function AppContent() {
         {currentView === 'contact' && (
           <ContactPage />
         )}
+        {currentView === 'login' && (
+  <Login />
+)}
+
+{currentView === 'register' && (
+  <Register />
+)}
+
+{currentView === 'favorites' && (
+  <Favorites />
+)}
       </main>
 
       <AudioPlayer />
