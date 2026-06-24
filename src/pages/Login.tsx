@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import { API_BASE } from '../api';
 
 export default function Login() {
   const { setUser } = useAuth();
