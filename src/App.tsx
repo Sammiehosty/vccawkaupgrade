@@ -122,6 +122,18 @@ function AppContent() {
       />
 
       <main className={currentSermon ? 'pb-24' : ''}>
+
+        {currentView === 'login' && (
+  <Login />
+)}
+
+{currentView === 'register' && (
+  <Register />
+)}
+
+{currentView === 'favorites' && (
+  <Favorites />
+)}
         {currentView === 'home' && (
           <HomeView onNavigate={handleNavigate} />
         )}
