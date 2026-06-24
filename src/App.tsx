@@ -30,86 +30,119 @@ const { user } = useAuth();
 const [settings, setSettings] = useState<any>(null);
 const [launchDismissed, setLaunchDismissed] = useState(false);
 
- useEffect(() => {
-  getSettings().then(settings => {
-    setSettings(settings);
 
-    if (settings.pastor_name) setPastorName(settings.pastor_name);
-    if (settings.album_art_url) setAlbumArt(settings.album_art_url);
 
-    if (settings.preloader_enabled === '1') {
-      const time =
-        parseInt(settings.preloader_time || '3', 10) *
-        1000;
+   const registerVisit = async () => {
+let deviceId = localStorage.getItem('pst_sermon_device_id');
 
-      setTimeout(() => setIsLoading(false), time);
-    } else {
-      setIsLoading(false);
-    }
-  });
+if (!deviceId) {
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d');
+const txt = 'pst_sermon_v1';
 
-  registerVisit();
+ctx!.textBaseline = 'top';
+ctx!.font = "14px 'Arial'";
+ctx!.textBaseline = 'alphabetic';
+ctx!.fillStyle = '#f60';
+ctx!.fillRect(125, 1, 62, 20);
+ctx!.fillStyle = '#069';
+ctx!.fillText(txt, 2, 15);
+ctx!.fillStyle = 'rgba(102, 204, 0, 0.7)';
+ctx!.fillText(txt, 4, 17);
+
+const b64 = canvas.toDataURL().slice(-50);
+
+deviceId =
+  b64 +
+  Math.random().toString(36).substring(2, 15) +
+  Date.now().toString(36);
+
+localStorage.setItem(
+  'pst_sermon_device_id',
+  deviceId
+);
+
+document.cookie =
+  `pst_device_id=${deviceId}; max-age=${
+    60 * 60 * 24 * 365 * 2
+  }; path=/`;
+
+
+}
+
+try {
+await fetch(
+'https://vcc.sammiehosty.com/api/visitor.php',
+{
+method: 'POST',
+headers: {
+'Content-Type': 'application/json',
+},
+body: JSON.stringify({
+device_id: deviceId,
+}),
+}
+);
+} catch (err) {
+console.error(
+'Visit registration failed',
+err
+);
+}
+};
+
+useEffect(() => {
+getSettings().then(settings => {
+setSettings(settings);
+
+
+if (settings.pastor_name)
+  setPastorName(settings.pastor_name);
+
+if (settings.album_art_url)
+  setAlbumArt(settings.album_art_url);
+
+if (settings.preloader_enabled === '1') {
+  const time =
+    parseInt(
+      settings.preloader_time || '3',
+      10
+    ) * 1000;
+
+  setTimeout(
+    () => setIsLoading(false),
+    time
+  );
+} else {
+  setIsLoading(false);
+}
+
+
+});
+
+registerVisit();
 }, []);
 
 useEffect(() => {
-  const handleLogin = () => {
-    setCurrentView('home');
-  };
+const handleLogin = () => {
+setCurrentView('home');
+};
 
-  window.addEventListener(
-    'login-success',
-    handleLogin
-  );
+window.addEventListener(
+'login-success',
+handleLogin
+);
 
-  return () => {
-    window.removeEventListener(
-      'login-success',
-      handleLogin
-    );
-  };
+return () => {
+window.removeEventListener(
+'login-success',
+handleLogin
+);
+};
 }, []);
-
+ 
     
-    
-    // Register visitor with fingerprinting
-    const registerVisit = async () => {
-      let deviceId = localStorage.getItem('pst_sermon_device_id');
-      if (!deviceId) {
-        // Simple fingerprint
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        const txt = 'pst_sermon_v1';
-        ctx!.textBaseline = 'top';
-        ctx!.font = "14px 'Arial'";
-        ctx!.textBaseline = 'alphabetic';
-        ctx!.fillStyle = '#f60';
-        ctx!.fillRect(125, 1, 62, 20);
-        ctx!.fillStyle = '#069';
-        ctx!.fillText(txt, 2, 15);
-        ctx!.fillStyle = 'rgba(102, 204, 0, 0.7)';
-        ctx!.fillText(txt, 4, 17);
-        const b64 = canvas.toDataURL().slice(-50);
-        
-        deviceId = b64 + Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
-        localStorage.setItem('pst_sermon_device_id', deviceId);
-        
-        // Also set a cookie as backup
-        document.cookie = `pst_device_id=${deviceId}; max-age=${60 * 60 * 24 * 365 * 2}; path=/`;
-      }
-      
-      try {
-        await fetch('https://vcc.sammiehosty.com/api/visitor.php', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ device_id: deviceId })
-        });
-      } catch (err) {
-        console.error('Visit registration failed', err);
-      }
-    };
-    
-    registerVisit();
-  }, []);
+  
 
   const handleNavigate = useCallback((view: string) => {
     setCurrentView(view);
