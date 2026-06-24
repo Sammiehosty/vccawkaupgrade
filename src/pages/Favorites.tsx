@@ -18,7 +18,7 @@ export default function Favorites() {
   const loadFavorites = async () => {
     try {
       const response = await fetch(
-         `${API_BASE}/favorites.php?action=list`
+         `${API_BASE}/favorites.php?action=list&user_id=${user?.id}`
       );
 
       const data = await response.json();
