@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import SermonCard from "../components/SermonCard";
+import { API_BASE } from '../api';
 
 export default function Favorites() {
   const { user } = useAuth();
@@ -17,7 +18,7 @@ export default function Favorites() {
   const loadFavorites = async () => {
     try {
       const response = await fetch(
-        "/backend/api/favorites.php?action=list"
+        "${API_BASE}/favorites.php?action=list"
       );
 
       const data = await response.json();
