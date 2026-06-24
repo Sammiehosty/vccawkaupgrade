@@ -270,6 +270,7 @@ return ( <div className="min-h-screen bg-slate-950 flex items-center justify-cen
       <AudioPlayer />
       <InstallPrompt />
       <EventPopup />
+      <LaunchPopup />
       <MaintenancePage />
 
       {/* Footer */}
